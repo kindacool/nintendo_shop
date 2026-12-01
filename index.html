@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111317">
+<title>미개봉 닌텐도 게임 칩 판매 · 스위치 25종 / 3DS·DS 8종</title>
+<meta name="description" content="미개봉 새상품 닌텐도 스위치·3DS·DS 게임 칩 33종 판매 목록. 가격과 판매 상태를 한눈에 확인하세요.">
+<style>
+  :root {
+    --ink: #16181d;
+    --ink-soft: #4a4f59;
+    --muted: #8b919c;
+    --line: #e6e8ec;
+    --bg: #f7f8fa;
+    --card: #ffffff;
+    --accent: #e60023;
+    --accent-soft: #fff1f3;
+    --sold: #9aa0aa;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+                 "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+  /* ---------- header ---------- */
+  header.top {
+    background: #111317;
+    color: #fff;
+    padding: 26px 0 22px;
+  }
+  .top .kicker {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: .12em;
+    color: #ff7a8a;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .top h1 {
+    margin: 0 0 8px;
+    font-size: clamp(21px, 4.6vw, 30px);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    font-weight: 800;
+  }
+  .top .summary { margin: 0; color: #b9bec8; font-size: 14px; }
+  .top .summary strong { color: #fff; }
+
+  .notice {
+    margin-top: 18px;
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+  .notice .n {
+    background: #1b1e24;
+    border: 1px solid #2a2e36;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #d7dae0;
+  }
+  .notice .n b { display: block; font-size: 11px; letter-spacing: .06em; color: #8f96a3; margin-bottom: 2px; font-weight: 700; }
+  .notice .n .em { color: #fff; font-weight: 700; }
+
+  /* ---------- filter ---------- */
+  .filterbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(247,248,250,.94);
+    backdrop-filter: saturate(180%) blur(10px);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  .filterbar .inner { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fbtn {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-soft);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: .15s;
+    white-space: nowrap;
+  }
+  .fbtn:hover { border-color: #cfd3da; color: var(--ink); }
+  .fbtn[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+  }
+  .fbtn .cnt { font-weight: 700; opacity: .6; margin-left: 3px; }
+  .search {
+    margin-left: auto;
+    position: relative;
+    flex: 1 1 180px;
+    max-width: 280px;
+  }
+  .search input {
+    width: 100%;
+    font: inherit;
+    font-size: 13px;
+    padding: 9px 12px 9px 32px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+  }
+  .search input:focus { border-color: #b9bec8; }
+  .search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); opacity: .45; }
+
+  /* ---------- grid ---------- */
+  .countline { margin: 16px 0 10px; font-size: 13px; color: var(--muted); }
+  .countline b { color: var(--ink); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding-bottom: 8px;
+  }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow .18s, transform .18s;
+  }
+  .card:hover { box-shadow: 0 10px 26px rgba(16,18,22,.10); transform: translateY(-2px); }
+  .thumb {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background: #ffffff;
+    border-bottom: 1px solid #f1f2f5;
+    overflow: hidden;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 0;
+  }
+  .badge {
+    position: absolute;
+    left: 8px;
+    top: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    padding: 4px 8px;
+    border-radius: 7px;
+    line-height: 1.1;
+  }
+  .badge-new { background: var(--accent); color: #fff; }
+  .badge-sold {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(22,24,29,.88);
+    color: #fff;
+    font-size: 14px;
+    padding: 9px 16px;
+    border-radius: 10px;
+    letter-spacing: .02em;
+    box-shadow: 0 4px 16px rgba(0,0,0,.25);
+  }
+  .chip-fam {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #6b7280;
+    background: rgba(255,255,255,.92);
+    border: 1px solid #e9ebef;
+    padding: 3px 7px;
+    border-radius: 6px;
+    letter-spacing: -.01em;
+  }
+  .body { padding: 11px 12px 13px; }
+  .name {
+    margin: 0 0 7px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -.015em;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.64em;
+    word-break: keep-all;
+  }
+  .price {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+  .price-sold { font-size: 14px; color: var(--sold); font-weight: 700; }
+
+  /* ---------- sold ---------- */
+  .card.sold .thumb img { filter: grayscale(100%) brightness(.55); }
+  .card.sold .thumb { background: #ffffff; }
+  .card.sold .name {
+    color: var(--sold);
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: #c2c6cd;
+    font-weight: 600;
+  }
+  .card.sold .chip-fam { color: #a6abb4; }
+  .card.sold:hover { transform: none; box-shadow: none; }
+
+  .empty {
+    display: none;
+    padding: 60px 0 80px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    margin-top: 26px;
+    background: #111317;
+    color: #cfd3da;
+    padding: 28px 0 34px;
+  }
+  footer h2 { margin: 0 0 12px; font-size: 15px; color: #fff; letter-spacing: -.01em; }
+  footer .cols { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  footer .f {
+    background: #1b1e24;
+    border: 1px solid #2a2e36;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  footer .f b { display: block; color: #8f96a3; font-size: 11px; letter-spacing: .06em; margin-bottom: 3px; }
+  footer .f span { color: #fff; font-weight: 700; }
+  footer .fine { margin: 16px 0 0; font-size: 12px; color: #7f8694; line-height: 1.6; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="kicker">미개봉 새상품 · 재고 정리</span>
+    <h1>닌텐도 게임 칩 33종 판매 목록</h1>
+    <p class="summary">스위치 <strong>25종</strong> · 3DS / DS <strong>8종</strong> &nbsp;|&nbsp; 판매중 <strong>23종</strong> · 판매완료 <strong>10종</strong></p>
+
+    <div class="notice">
+      <div class="n"><b>상태</b>전부 <span class="em">미개봉 새상품</span> 입니다</div>
+      <div class="n"><b>가격</b><span class="em">네고는 불가능</span>합니다 (적힌 가격 그대로)</div>
+      <div class="n"><b>배송비</b>GS·CU 반택 <span class="em">2,000원</span> / 일반택배 <span class="em">3,000원</span></div>
+      <div class="n"><b>직거래</b>부산역 <span class="em">(평일만)</span> · 덕천역 <span class="em">(주말만)</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="filterbar">
+  <div class="wrap inner">
+    <button class="fbtn" data-filter="all" aria-pressed="true">전체<span class="cnt">33</span></button>
+    <button class="fbtn" data-filter="on" aria-pressed="false">판매중<span class="cnt">23</span></button>
+    <button class="fbtn" data-filter="switch" aria-pressed="false">스위치<span class="cnt">25</span></button>
+    <button class="fbtn" data-filter="legacy" aria-pressed="false">3DS / DS<span class="cnt">8</span></button>
+    <button class="fbtn" data-filter="sold" aria-pressed="false">판매완료<span class="cnt">10</span></button>
+    <div class="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="게임 이름 검색" autocomplete="off" aria-label="게임 이름 검색">
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="countline" id="countline">전체 <b>33</b>개 · 판매중 <b>23</b>개 · 판매완료 <b>10</b>개</p>
+  <section class="grid" id="grid" aria-live="polite">
+      <article class="card" data-name="인피니티 스트랏슈 다이의 대모험" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/01_infinity_strash.jpg" alt="인피니티 스트랏슈 다이의 대모험 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">인피니티 스트랏슈 다이의 대모험</h3>
+          <p class="price">45,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="태고의 달인 쿵딱 원더풀 페스티벌" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/02_taiko_dondaful.jpg" alt="태고의 달인 쿵딱 원더풀 페스티벌 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">태고의 달인 쿵딱 원더풀 페스티벌</h3>
+          <p class="price">46,000원</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="문명 7" data-status="sold" data-family="switch">
+        <div class="thumb">
+          <img src="assets/03_civilization_vii.jpg" alt="문명 7 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">문명 7</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card" data-name="렛츠 겟핏" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/04_lets_get_fit.jpg" alt="렛츠 겟핏 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">렛츠 겟핏</h3>
+          <p class="price">40,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="GTA 트릴로지" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/05_gta_trilogy.jpg" alt="GTA 트릴로지 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">GTA 트릴로지</h3>
+          <p class="price">30,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="포켓몬스터 레전드 아르세우스" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/06_pokemon_arceus.jpg" alt="포켓몬스터 레전드 아르세우스 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">포켓몬스터 레전드 아르세우스</h3>
+          <p class="price">60,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="잇 테이크 투" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/07_it_takes_two.jpg" alt="잇 테이크 투 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">잇 테이크 투</h3>
+          <p class="price">50,000원</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="킹스 바운티 2" data-status="sold" data-family="switch">
+        <div class="thumb">
+          <img src="assets/08_kings_bounty_2.jpg" alt="킹스 바운티 2 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">킹스 바운티 2</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card" data-name="하츠네미쿠 프로젝트 디바" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/09_hatsune_miku.jpg" alt="하츠네미쿠 프로젝트 디바 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">하츠네미쿠 프로젝트 디바</h3>
+          <p class="price">46,000원</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="스타듀밸리" data-status="sold" data-family="switch">
+        <div class="thumb">
+          <img src="assets/10_stardew_valley.jpg" alt="스타듀밸리 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">스타듀밸리</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card" data-name="포켓몬스터 ZA" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/11_pokemon_za.jpg" alt="포켓몬스터 ZA 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">포켓몬스터 ZA</h3>
+          <p class="price">45,000원</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="포켓몬스터 바이올렛" data-status="sold" data-family="switch">
+        <div class="thumb">
+          <img src="assets/12_pokemon_violet.jpg" alt="포켓몬스터 바이올렛 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">포켓몬스터 바이올렛</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card" data-name="포켓몬스터 스칼렛" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/13_pokemon_scarlet.jpg" alt="포켓몬스터 스칼렛 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">포켓몬스터 스칼렛</h3>
+          <p class="price">60,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="젤다의 전설 야생의 숨결" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/14_zelda_botw.jpg" alt="젤다의 전설 야생의 숨결 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">젤다의 전설 야생의 숨결</h3>
+          <p class="price">65,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="목장이야기 원더풀라이프" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/15_sos_wonderful_life.jpg" alt="목장이야기 원더풀라이프 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">목장이야기 원더풀라이프</h3>
+          <p class="price">50,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="메이드 인 와리오" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/16_made_in_wario.jpg" alt="메이드 인 와리오 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">메이드 인 와리오</h3>
+          <p class="price">48,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="엘 샤다이 메타트론의 승천" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/17_el_shaddai.jpg" alt="엘 샤다이 메타트론의 승천 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">엘 샤다이 메타트론의 승천</h3>
+          <p class="price">35,000원</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="모델 데뷔 3 니콜라" data-status="sold" data-family="switch">
+        <div class="thumb">
+          <img src="assets/18_model_debut_3.jpg" alt="모델 데뷔 3 니콜라 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">모델 데뷔 3 니콜라</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card" data-name="라이프 이즈 스트레인지" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/19_life_is_strange.jpg" alt="라이프 이즈 스트레인지 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">라이프 이즈 스트레인지</h3>
+          <p class="price">20,000원</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="목장이야기 미네랄타운" data-status="sold" data-family="switch">
+        <div class="thumb">
+          <img src="assets/20_sos_mineral_town.jpg" alt="목장이야기 미네랄타운 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">목장이야기 미네랄타운</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card" data-name="목장이야기 올리브타운" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/21_sos_olive_town.jpg" alt="목장이야기 올리브타운 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">목장이야기 올리브타운</h3>
+          <p class="price">85,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="젤다의 전설 왕국의 눈물" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/22_zelda_totk.jpg" alt="젤다의 전설 왕국의 눈물 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">젤다의 전설 왕국의 눈물</h3>
+          <p class="price">65,000원</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="야차 백개의 검" data-status="sold" data-family="switch">
+        <div class="thumb">
+          <img src="assets/23_yasha.jpg" alt="야차 백개의 검 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">야차 백개의 검</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card" data-name="둘이서 냥코 대전쟁" data-status="on" data-family="switch">
+        <div class="thumb">
+          <img src="assets/24_battle_cats.jpg" alt="둘이서 냥코 대전쟁 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">둘이서 냥코 대전쟁</h3>
+          <p class="price">30,000원</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="릴 피싱 데이즈 오브 서머" data-status="sold" data-family="switch">
+        <div class="thumb">
+          <img src="assets/25_reel_fishing.jpg" alt="릴 피싱 데이즈 오브 서머 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">스위치</span>
+        </div>
+        <div class="body">
+          <h3 class="name">릴 피싱 데이즈 오브 서머</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="3DS 젤다 무쌍 하이랄의 전설들" data-status="sold" data-family="legacy">
+        <div class="thumb">
+          <img src="assets/26_zelda_hyrule_warriors.jpg" alt="3DS 젤다 무쌍 하이랄의 전설들 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">3DS / DS</span>
+        </div>
+        <div class="body">
+          <h3 class="name">3DS 젤다 무쌍 하이랄의 전설들</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card sold" data-name="3DS 요괴워치 2 본가" data-status="sold" data-family="legacy">
+        <div class="thumb">
+          <img src="assets/27_yo-kai_watch_2.jpg" alt="3DS 요괴워치 2 본가 패키지 (판매완료)" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-sold">판매완료</span>
+          <span class="chip chip-fam">3DS / DS</span>
+        </div>
+        <div class="body">
+          <h3 class="name">3DS 요괴워치 2 본가</h3>
+          <p class="price price-sold">판매완료</p>
+        </div>
+      </article>
+      <article class="card" data-name="3DS 튀어나와요 동물의 숲" data-status="on" data-family="legacy">
+        <div class="thumb">
+          <img src="assets/28_animal_crossing_3ds.jpg" alt="3DS 튀어나와요 동물의 숲 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">3DS / DS</span>
+        </div>
+        <div class="body">
+          <h3 class="name">3DS 튀어나와요 동물의 숲</h3>
+          <p class="price">90,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="DS 닌텐독스 치와와" data-status="on" data-family="legacy">
+        <div class="thumb">
+          <img src="assets/29_nintendogs_chihuahua.jpg" alt="DS 닌텐독스 치와와 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">3DS / DS</span>
+        </div>
+        <div class="body">
+          <h3 class="name">DS 닌텐독스 치와와</h3>
+          <p class="price">65,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="DS 닌텐독스 레브라도" data-status="on" data-family="legacy">
+        <div class="thumb">
+          <img src="assets/30_nintendogs_labrador.jpg" alt="DS 닌텐독스 레브라도 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">3DS / DS</span>
+        </div>
+        <div class="body">
+          <h3 class="name">DS 닌텐독스 레브라도</h3>
+          <p class="price">65,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="DS 마법천자문 2" data-status="on" data-family="legacy">
+        <div class="thumb">
+          <img src="assets/31_magic_hanja_2.jpg" alt="DS 마법천자문 2 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">3DS / DS</span>
+        </div>
+        <div class="body">
+          <h3 class="name">DS 마법천자문 2</h3>
+          <p class="price">12,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="DS 스도쿠 DS" data-status="on" data-family="legacy">
+        <div class="thumb">
+          <img src="assets/32_sudoku_ds.jpg" alt="DS 스도쿠 DS 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">3DS / DS</span>
+        </div>
+        <div class="body">
+          <h3 class="name">DS 스도쿠 DS</h3>
+          <p class="price">10,000원</p>
+        </div>
+      </article>
+      <article class="card" data-name="피겨스케이팅 은반위의 요정" data-status="on" data-family="legacy">
+        <div class="thumb">
+          <img src="assets/33_figure_skating.jpg" alt="피겨스케이팅 은반위의 요정 패키지" width="800" height="800" loading="eager" decoding="async">
+          <span class="badge badge-new">미개봉</span>
+          <span class="chip chip-fam">3DS / DS</span>
+        </div>
+        <div class="body">
+          <h3 class="name">피겨스케이팅 은반위의 요정</h3>
+          <p class="price">100,000원</p>
+        </div>
+      </article>
+  </section>
+  <p class="empty" id="empty">조건에 맞는 상품이 없습니다.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>구매 안내</h2>
+    <div class="cols">
+      <div class="f"><b>상품 상태</b>전부 <span>미개봉 새상품</span></div>
+      <div class="f"><b>가격</b><span>네고 불가</span> · 표기 가격 그대로</div>
+      <div class="f"><b>배송비</b>GS·CU 반택 <span>2,000원</span> / 일반택배 <span>3,000원</span></div>
+      <div class="f"><b>직거래</b>부산역 <span>평일만</span> · 덕천역 <span>주말만</span></div>
+    </div>
+    <p class="fine">판매완료 표시된 상품은 재고가 없습니다. 목록과 가격은 재고 상황에 따라 바뀔 수 있습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+  var input = document.getElementById('q');
+  var countline = document.getElementById('countline');
+  var empty = document.getElementById('empty');
+  var state = { filter: 'all', q: '' };
+
+  function matches(card, filter) {
+    if (filter === 'all') return true;
+    if (filter === 'on') return card.dataset.status === 'on';
+    if (filter === 'sold') return card.dataset.status === 'sold';
+    return card.dataset.family === filter;
+  }
+
+  function render() {
+    var shown = 0, on = 0, sold = 0;
+    cards.forEach(function (card) {
+      var okFilter = matches(card, state.filter);
+      var okText = !state.q || card.dataset.name.replace(/\s+/g, '').indexOf(state.q) !== -1;
+      var show = okFilter && okText;
+      card.style.display = show ? '' : 'none';
+      if (show) {
+        shown++;
+        if (card.dataset.status === 'on') on++; else sold++;
+      }
+    });
+    countline.innerHTML = '전체 <b>' + shown + '</b>개 · 판매중 <b>' + on + '</b>개 · 판매완료 <b>' + sold + '</b>개';
+    empty.style.display = shown ? 'none' : 'block';
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.filter = btn.dataset.filter;
+      buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      render();
+    });
+  });
+
+  input.addEventListener('input', function () {
+    state.q = input.value.replace(/\s+/g, '').toLowerCase();
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
